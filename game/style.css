@@ -1,0 +1,60 @@
+/* Emberwick page shell: the whole game is drawn on one 1280x720 canvas. */
+:root {
+  color-scheme: dark;
+  --page-bg: #141021;
+  --frame: #3a2b57;
+  --ink: #f3e9d2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1100px 620px at 50% -10%, #33245c 0%, transparent 60%),
+    radial-gradient(900px 700px at 85% 115%, #1d3a3a 0%, transparent 55%),
+    var(--page-bg);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+#game-canvas {
+  width: min(1280px, 100%);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border: 3px solid var(--frame);
+  border-radius: 14px;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.55),
+    0 0 0 6px rgba(20, 13, 38, 0.85),
+    0 0 44px rgba(255, 176, 84, 0.14);
+  background: #1b1430;
+  touch-action: none;
+  cursor: pointer;
+}
+
+#fallback {
+  display: none;
+  text-align: center;
+  font-size: 18px;
+}
+
+.no-canvas #fallback {
+  display: block;
+}
+
+.no-canvas #game-canvas {
+  display: none;
+}
